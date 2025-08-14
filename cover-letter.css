@@ -1,0 +1,13 @@
+
+/* ====== Cover Letter PDF CSS ====== */
+@page { size: Letter; margin: 1in; }
+body {
+  color: #111;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12pt;
+  line-height: 1.45;
+}
+h1 { font-size: 18pt; font-weight: 800; margin: 0 0 12pt 0; }
+p { margin: 0 0 10pt 0; }
+.signature { margin-top: 14pt; }
+a { color: inherit; text-decoration: underline; text-decoration-color: #bbb; }

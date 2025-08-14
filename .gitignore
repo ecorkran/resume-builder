@@ -1,0 +1,29 @@
+# Local environment variables
+.env
+
+# Output directory
+__resume/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# JetBrains IDEs
+.idea/
+*.iml
+
+# VS Code / Windsurf / Cursor
+.vscode/
+.history/
+
+# Backup / temp files
+*~
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Pandoc / build outputs
+*.html
+*.pdf
+

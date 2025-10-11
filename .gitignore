@@ -1,8 +1,9 @@
 # Local environment variables
 .env
 
-# Output directory
+# Output directories
 __resume/
+__proposal/
 
 # OS files
 .DS_Store

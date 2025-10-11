@@ -1,27 +1,48 @@
 
-# Markdown → ATS‑Friendly PDF (macOS)
+# Markdown → HTML + Text Converter
 
-Converts your markdown (.md) resume to HTML and text.  Defaults to current directory for input,
-output.  
-This kit gives you reliable, selectable‑text PDFs from Markdown without fighting Pages or LaTeX.
+Converts markdown documents to HTML and plain text. Designed for resumes, cover letters, proposals, and other professional documents.
 
 ## Install
 ```bash
-brew install pandoc wkhtmltopdf
+brew install pandoc
 ```
 
-## Build
+## Usage
 ```bash
-./build.sh erik_corkran_resume_healthcare.md resume.pdf
-./build-cover-letter.sh cover-letter.md cover-letter.pdf
+./build.sh <input.md>                           # → input.html + input.txt
+./build.sh <input.md> output-name               # → output-name.html + output-name.txt
+./build.sh -c custom.css <input.md>             # Use custom CSS
+./build.sh -c screen.css <input.md>             # Use screen-optimized CSS
 ```
 
-- PDFs are text‑selectable (ATS‑friendly).
-- Styling lives in `resume.css` / `cover-letter.css` – tweak once, reuse forever.
-- Uses Pandoc → HTML → wkhtmltopdf (no 3GB LaTeX install).
+### Options
+- `-c, --css` - Specify a CSS file or URL (default: `resume.css` if present)
+
+### Examples
+```bash
+./build.sh resume-2025.md                       # Basic conversion
+./build.sh resume-2025.md resume-final          # Custom output name
+./build.sh -c cover-letter.css letter.md        # Custom CSS
+./build.sh -c screen.css proposal.md            # Screen-optimized CSS
+```
+
+## Creating PDFs
+1. Open the generated HTML file in your browser
+2. Print (Cmd+P on macOS)
+3. Save as PDF
+4. Enable "Print backgrounds" for full styling
+
+This gives you text-selectable, ATS-friendly PDFs without additional tools.
+
+## CSS Files
+- `resume.css` - PDF/print-optimized with tight margins (default)
+- `cover-letter.css` - Cover letter formatting
+- `screen.css` - Comfortable margins for screen reading
+- Or provide your own with `-c your-style.css`
 
 ## Tips
-- Keep your resume as `.md`. Export only when needed.
-- Test PDFs by opening in Preview and selecting text. If you can copy text, ATS can read it.
-- To print from a browser instead: `pandoc ... -o out.html` then Cmd+P → Save as PDF (enable “Print backgrounds”).
+- Keep documents as `.md` - version control friendly
+- Build HTML/TXT when needed
+- Test PDFs by selecting text in Preview - if you can copy it, ATS can read it
 

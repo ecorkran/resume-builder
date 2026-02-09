@@ -4,6 +4,7 @@
 # Output directories
 __resume/
 __proposal/
+__reports/
 
 # OS files
 .DS_Store
